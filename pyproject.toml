@@ -1,0 +1,32 @@
+[tool.poetry]
+name = "ai-quality-gate"
+version = "0.1.0"
+description = "A CI/CD pipeline for continuously evaluating LLM-powered applications against golden datasets, detecting quality regressions, and preventing degraded AI outputs from reaching production."
+authors = ["luizh3nriqu3 <luizastx@gmail.com>"]
+packages = [{ include = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<4.0"
+pydantic = ">=2.13.4,<3.0.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[project]
+name = "ai-quality-gate"
+version = "0.1.0"
+description = "A CI/CD pipeline for continuously evaluating LLM-powered applications against golden datasets, detecting quality regressions, and preventing degraded AI outputs from reaching production."
+authors = [
+    {name = "luizh3nriqu3",email = "“luizastx@gmail.com”"}
+]
+license = "Apache 2.0"
+readme = "README.md"
+python = ">=3.10,<4.0"
+dependencies = [
+    "pydantic-settings (>=2.15.0,<3.0.0)",
+    "langchain (>=1.3.14,<2.0.0)",
+    "langchain-openai (>=1.4.2,<2.0.0)",
+    "pyyaml (>=6.0.3,<7.0.0)"
+]
+

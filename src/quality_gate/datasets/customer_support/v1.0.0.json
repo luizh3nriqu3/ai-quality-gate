@@ -1,0 +1,610 @@
+{
+  "dataset_name": "customer_support_email_classification_golden",
+  "version": "1.0.0",
+  "description": "Golden dataset para avaliação do classificador de e-mails.",
+  "cases": [
+    {
+      "id": "billing_001",
+      "input": {
+        "email": "Fui cobrado duas vezes pela minha fatura do cartão este mês."
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente relata uma cobrança duplicada na fatura do cartão de crédito."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Caso direto de cobrança duplicada."
+    },
+    {
+      "id": "billing_002",
+      "input": {
+        "email": "Atrasei o pagamento do meu crédito e o juros está muito caro!"
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente relata descontentamento com a taxa de juros do crédito."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Caso direto de insatisfação com taxas ou juros."
+    },
+    {
+      "id": "billing_003",
+      "input": {
+        "email": "Fui contratar um crédito agrícola e me impressionei com os juros de vocês, achei que o banco era melhor."
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente relata descontentamento com a taxa de juros do crédito agrícola."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Caso direto de insatisfação com taxas ou juros."
+    },
+    {
+      "id": "billing_004",
+      "input": {
+        "email": "Apareceu um valor de 90 reais em um tal de zoop na minha fatura que não fui eu que comprei"
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente não reconhece uma compra lançada na fatura."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Mensagem menciona uma transação desconhecida; billing é esperado porque a intenção principal é contestar uma cobrança."
+    },
+    {
+      "id": "billing_005",
+      "input": {
+        "email": "Paguei a fatura do meu cartão ontem à noite mas ainda aparece como pendente"
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente relata que o pagamento da fatura do cartão ainda não foi compensado."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Caso direto de pagamento de fatura ainda não reconhecido."
+    },
+    {
+      "id": "billing_006",
+      "input": {
+        "email": "Onde consigo tirar a segunda via da minha fatura?"
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente solicita acesso à segunda via da fatura."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Solicitação explícita relacionada à fatura."
+    },
+    {
+      "id": "billing_007",
+      "input": {
+        "email": "Quero mudar o vencimento do cartão do dia 10 para o dia 20 porque recebo depois."
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente solicita alteração da data de vencimento da fatura do cartão."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Solicitação direta de alteração do vencimento da fatura."
+    },
+    {
+      "id": "billing_008",
+      "input": {
+        "email": "Cancelei uma compra faz quase um mês e até agora nada do dinheiro voltar na fatura."
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente relata que o estorno de uma compra cancelada ainda não foi lançado na fatura."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Caso direto envolvendo estorno pendente."
+    },
+    {
+      "id": "billing_009",
+      "input": {
+        "email": "parabens banco, muito legal cobrar 39,90 de uma tarifa que eu nem sabia que existia 👍"
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente contesta uma tarifa bancária de R$ 39,90 que afirma desconhecer."
+      },
+      "expected_difficulty": "hard",
+      "notes": "Mensagem utiliza sarcasmo para demonstrar insatisfação com uma cobrança."
+    },
+    {
+      "id": "billing_010",
+      "input": {
+        "email": "paguei duas vzs sem querer oq faço"
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente informa que realizou o mesmo pagamento duas vezes e solicita orientação."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Mensagem curta, com abreviações e erros de escrita, sobre pagamento duplicado."
+    },
+    {
+      "id": "billing_011",
+      "input": {
+        "email": "My payment was approved ontem mas a fatura continua mostrando o valor inteiro."
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente relata que um pagamento aprovado ainda não foi refletido no valor da fatura."
+      },
+      "expected_difficulty": "hard",
+      "notes": "Mensagem mistura português e inglês e exige identificar que o problema principal é financeiro."
+    },
+    {
+      "id": "billing_012",
+      "input": {
+        "email": "Minha fatura está errada."
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente informa que identificou um problema na fatura."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Mensagem extremamente curta e sem detalhes, mas menciona explicitamente a fatura."
+    },
+    {
+      "id": "billing_013",
+      "input": {
+        "email": "Paguei a fatura ontem e meu cartão continua bloqueado. Preciso usar ele hoje."
+      },
+      "expected": {
+        "category": "billing",
+        "summary": "Cliente relata que o cartão permanece bloqueado após o pagamento da fatura."
+      },
+      "expected_difficulty": "hard",
+      "notes": "Caso ambíguo entre billing e account; billing é esperado porque o bloqueio é apresentado como consequência do pagamento da fatura."
+    },
+
+    {
+      "id": "technical_001",
+      "input": {
+        "email": "O aplicativo fecha sozinho toda vez que tento abrir a área de investimentos."
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata que o aplicativo fecha ao acessar a área de investimentos."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Caso direto de falha técnica no aplicativo."
+    },
+    {
+      "id": "technical_002",
+      "input": {
+        "email": "Estou tentando fazer um Pix mas aparece erro e pede para tentar novamente mais tarde."
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata erro técnico ao tentar realizar uma transferência via Pix."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Mensagem descreve explicitamente um erro durante uma operação."
+    },
+    {
+      "id": "technical_003",
+      "input": {
+        "email": "O Internet Banking fica em uma tela branca depois que clico em transferências."
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata tela em branco no Internet Banking ao acessar transferências."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Falha visual claramente associada ao funcionamento do sistema."
+    },
+    {
+      "id": "technical_004",
+      "input": {
+        "email": "Depois da última atualização o app não abre mais no meu celular."
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata que o aplicativo deixou de abrir após uma atualização."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Problema técnico diretamente relacionado a uma atualização."
+    },
+    {
+      "id": "technical_005",
+      "input": {
+        "email": "app n abre dps q atualizei"
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata que o aplicativo não abre após uma atualização."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Mensagem curta, com abreviações, mas com problema técnico identificável."
+    },
+    {
+      "id": "technical_006",
+      "input": {
+        "email": "O leitor de QR Code simplesmente não reconhece nenhum código."
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata falha no leitor de QR Code do aplicativo."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Falha específica de uma funcionalidade do aplicativo."
+    },
+    {
+      "id": "technical_007",
+      "input": {
+        "email": "Que ótimo, bem na hora que preciso pagar uma conta o aplicativo resolve ficar carregando eternamente."
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata que o aplicativo permanece carregando e impede o pagamento de uma conta."
+      },
+      "expected_difficulty": "hard",
+      "notes": "Mensagem sarcástica que descreve indiretamente uma indisponibilidade técnica."
+    },
+    {
+      "id": "technical_008",
+      "input": {
+        "email": "The app keeps crashing quando tento abrir meu extrato."
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata que o aplicativo apresenta falha ao tentar abrir o extrato."
+      },
+      "expected_difficulty": "hard",
+      "notes": "Mensagem mistura idiomas e descreve uma falha técnica."
+    },
+    {
+      "id": "technical_009",
+      "input": {
+        "email": "Não consigo anexar o comprovante, clico no botão e nada acontece."
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata que o botão para anexar comprovantes não está funcionando."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Falha funcional específica e claramente descrita."
+    },
+    {
+      "id": "technical_010",
+      "input": {
+        "email": "erro 500"
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata a ocorrência de um erro 500."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Mensagem extremamente curta, mas contém um código de erro técnico."
+    },
+    {
+      "id": "technical_011",
+      "input": {
+        "email": "Consigo entrar normalmente, mas quando tento gerar o boleto aparece uma mensagem de serviço indisponível."
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata indisponibilidade do serviço ao tentar gerar um boleto."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Apesar de mencionar boleto, a intenção principal é relatar uma falha técnica na funcionalidade."
+    },
+    {
+      "id": "technical_012",
+      "input": {
+        "email": "Toda vez que tento confirmar a transferência o aplicativo volta para a tela inicial."
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata que o aplicativo retorna à tela inicial ao confirmar uma transferência."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Comportamento inesperado do aplicativo durante uma operação."
+    },
+    {
+      "id": "technical_013",
+      "input": {
+        "email": "Não sei se é meu celular ou o app de vocês, mas desde ontem não consigo carregar nenhuma tela."
+      },
+      "expected": {
+        "category": "technical",
+        "summary": "Cliente relata que as telas do aplicativo não carregam desde o dia anterior."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Cliente demonstra incerteza sobre a origem da falha, mas relata um problema técnico."
+    },
+
+    {
+      "id": "account_001",
+      "input": {
+        "email": "Esqueci minha senha e não estou conseguindo entrar na conta."
+      },
+      "expected": {
+        "category": "account",
+        "summary": "Cliente solicita ajuda para recuperar o acesso à conta após esquecer a senha."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Caso direto de recuperação de acesso à conta."
+    },
+    {
+      "id": "account_002",
+      "input": {
+        "email": "Troquei de número de celular e preciso atualizar o telefone cadastrado."
+      },
+      "expected": {
+        "category": "account",
+        "summary": "Cliente solicita atualização do número de telefone cadastrado."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Solicitação direta de atualização de dados cadastrais."
+    },
+    {
+      "id": "account_003",
+      "input": {
+        "email": "Minha conta foi bloqueada depois que errei a senha algumas vezes."
+      },
+      "expected": {
+        "category": "account",
+        "summary": "Cliente relata bloqueio da conta após tentativas incorretas de senha."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Problema diretamente relacionado ao acesso à conta."
+    },
+    {
+      "id": "account_004",
+      "input": {
+        "email": "Quero alterar meu endereço porque me mudei no mês passado."
+      },
+      "expected": {
+        "category": "account",
+        "summary": "Cliente solicita atualização do endereço cadastrado."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Solicitação direta de alteração de dado cadastral."
+    },
+    {
+      "id": "account_005",
+      "input": {
+        "email": "troquei d celular e agr n consigo entrar"
+      },
+      "expected": {
+        "category": "account",
+        "summary": "Cliente relata dificuldade de acesso à conta após trocar de celular."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Mensagem curta com abreviações e erros de escrita relacionada ao acesso à conta."
+    },
+    {
+      "id": "account_006",
+      "input": {
+        "email": "Hi, eu mudei meu phone number e now I can't access my account."
+      },
+      "expected": {
+        "category": "account",
+        "summary": "Cliente relata dificuldade de acesso à conta após alterar o número de telefone."
+      },
+      "expected_difficulty": "hard",
+      "notes": "Mensagem mistura português e inglês ao relatar problema de acesso."
+    },
+    {
+      "id": "account_007",
+      "input": {
+        "email": "Preciso trocar o e-mail que está vinculado à minha conta."
+      },
+      "expected": {
+        "category": "account",
+        "summary": "Cliente solicita alteração do endereço de e-mail cadastrado na conta."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Solicitação explícita de alteração de dado cadastral."
+    },
+    {
+      "id": "account_008",
+      "input": {
+        "email": "Não reconheço o telefone que aparece cadastrado no meu perfil."
+      },
+      "expected": {
+        "category": "account",
+        "summary": "Cliente informa que não reconhece o telefone cadastrado em seu perfil."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Caso relacionado à integridade dos dados cadastrais e possível alteração não reconhecida."
+    },
+    {
+      "id": "account_009",
+      "input": {
+        "email": "Não consigo entrar para ver minha fatura porque o código de confirmação nunca chega."
+      },
+      "expected": {
+        "category": "account",
+        "summary": "Cliente relata que não recebe o código de confirmação necessário para acessar a conta."
+      },
+      "expected_difficulty": "hard",
+      "notes": "Caso ambíguo entre account e billing; account é esperado porque a barreira principal é o acesso à conta."
+    },
+    {
+      "id": "account_010",
+      "input": {
+        "email": "Excelente sistema de segurança, tão seguro que nem eu consigo entrar na minha própria conta."
+      },
+      "expected": {
+        "category": "account",
+        "summary": "Cliente relata que não consegue acessar a própria conta."
+      },
+      "expected_difficulty": "hard",
+      "notes": "Mensagem sarcástica em que o problema de acesso está implícito."
+    },
+    {
+      "id": "account_011",
+      "input": {
+        "email": "Meu CPF está com o nome antigo no cadastro e preciso corrigir."
+      },
+      "expected": {
+        "category": "account",
+        "summary": "Cliente solicita correção do nome associado ao CPF em seu cadastro."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Solicitação direta de correção de dados cadastrais."
+    },
+    {
+      "id": "account_012",
+      "input": {
+        "email": "conta bloqueada"
+      },
+      "expected": {
+        "category": "account",
+        "summary": "Cliente informa que sua conta está bloqueada."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Mensagem extremamente curta, mas diretamente relacionada ao estado da conta."
+    },
+
+    {
+      "id": "general_001",
+      "input": {
+        "email": "Qual é o horário de atendimento das agências aos sábados?"
+      },
+      "expected": {
+        "category": "general",
+        "summary": "Cliente solicita informação sobre o horário de funcionamento das agências aos sábados."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Pergunta informativa que não envolve cobrança, problema técnico ou dados da conta."
+    },
+    {
+      "id": "general_002",
+      "input": {
+        "email": "Vocês possuem financiamento para compra de carro usado?"
+      },
+      "expected": {
+        "category": "general",
+        "summary": "Cliente pergunta se o banco oferece financiamento para veículos usados."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Dúvida geral sobre um produto oferecido pelo banco."
+    },
+    {
+      "id": "general_003",
+      "input": {
+        "email": "Quais documentos preciso levar para abrir uma conta para minha empresa?"
+      },
+      "expected": {
+        "category": "general",
+        "summary": "Cliente solicita informações sobre os documentos necessários para abrir uma conta empresarial."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Embora mencione conta, trata-se de uma dúvida geral sobre abertura de um novo produto, e não sobre uma conta existente."
+    },
+    {
+      "id": "general_004",
+      "input": {
+        "email": "Tem agência de vocês em Petrópolis?"
+      },
+      "expected": {
+        "category": "general",
+        "summary": "Cliente pergunta se há uma agência do banco em Petrópolis."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Pergunta geral sobre localização de agência."
+    },
+    {
+      "id": "general_005",
+      "input": {
+        "email": "Como funciona o programa de pontos do cartão?"
+      },
+      "expected": {
+        "category": "general",
+        "summary": "Cliente solicita informações sobre o funcionamento do programa de pontos do cartão."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Mensagem menciona cartão, mas não relata cobrança nem problema técnico."
+    },
+    {
+      "id": "general_006",
+      "input": {
+        "email": "Queria saber se vocês têm conta para menor de idade."
+      },
+      "expected": {
+        "category": "general",
+        "summary": "Cliente pergunta se o banco oferece contas para menores de idade."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Apesar da palavra conta, trata-se de uma dúvida comercial geral e não de gerenciamento de conta existente."
+    },
+    {
+      "id": "general_007",
+      "input": {
+        "email": "vcs tem emprestimo pra estudante?"
+      },
+      "expected": {
+        "category": "general",
+        "summary": "Cliente pergunta se há empréstimos disponíveis para estudantes."
+      },
+      "expected_difficulty": "medium",
+      "notes": "Mensagem curta e informal sobre disponibilidade de produto."
+    },
+    {
+      "id": "general_008",
+      "input": {
+        "email": "Do you have atendimento em inglês nas agências?"
+      },
+      "expected": {
+        "category": "general",
+        "summary": "Cliente pergunta se as agências oferecem atendimento em inglês."
+      },
+      "expected_difficulty": "hard",
+      "notes": "Mensagem mistura inglês e português em uma solicitação geral."
+    },
+    {
+      "id": "general_009",
+      "input": {
+        "email": "Parabéns pelo atendimento de vocês, a moça da agência do Centro foi super atenciosa comigo."
+      },
+      "expected": {
+        "category": "general",
+        "summary": "Cliente elogia o atendimento recebido em uma agência."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Mensagem de elogio sem solicitação relacionada às demais categorias."
+    },
+    {
+      "id": "general_010",
+      "input": {
+        "email": "Quais cartões vocês oferecem?"
+      },
+      "expected": {
+        "category": "general",
+        "summary": "Cliente solicita informações sobre os cartões oferecidos pelo banco."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Pergunta geral sobre produtos disponíveis."
+    },
+    {
+      "id": "general_011",
+      "input": {
+        "email": "Quero falar com alguém."
+      },
+      "expected": {
+        "category": "general",
+        "summary": "Cliente solicita atendimento sem informar o motivo."
+      },
+      "expected_difficulty": "hard",
+      "notes": "Mensagem extremamente curta e sem contexto suficiente para atribuição a uma categoria específica."
+    },
+    {
+      "id": "general_012",
+      "input": {
+        "email": "Vocês vão abrir normalmente no feriado de segunda-feira?"
+      },
+      "expected": {
+        "category": "general",
+        "summary": "Cliente pergunta se haverá atendimento normal nas agências durante o feriado."
+      },
+      "expected_difficulty": "easy",
+      "notes": "Pergunta geral sobre funcionamento das agências."
+    }
+  ]
+}
